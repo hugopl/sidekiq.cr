@@ -57,12 +57,7 @@ module Sidekiq
       shutdown_started_at = nil
       channel = Channel(Int32).new
 
-      Signal::INT.trap do
-        shutdown_started_at = Time.local
-        svr.request_stop
-        channel.send 0
-      end
-      Signal::TERM.trap do
+      Process.on_terminate do
         shutdown_started_at = Time.local
         svr.request_stop
         channel.send 0
@@ -90,7 +85,8 @@ module Sidekiq
     end
 
     def banner
-      %q{
+      <<-'BANNER'
+
          m,
          `$b
     .ss,  $$:         .,d$
@@ -103,7 +99,7 @@ module Sidekiq
           $$:         ___) | | (_| |  __/   <| | (_| |
           $$         |____/|_|\__,_|\___|_|\_\_|\__, |
         .d$$                                       |_|
-}
+BANNER
     end
 
     def print_banner

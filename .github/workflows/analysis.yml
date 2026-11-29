@@ -1,0 +1,22 @@
+name: Analysis
+
+on: [push, pull_request]
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: Setup Crystal
+        uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: latest
+
+      - name: Run Ameba Linter
+        uses: crystal-ameba/github-action@v1
+
+      - name: Check formatting
+        run: crystal tool format --check

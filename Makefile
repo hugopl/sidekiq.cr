@@ -1,6 +1,12 @@
 test:
 	crystal spec
 
+lint:
+	ameba
+
+fmt:
+	crystal tool format
+
 prepare:
 	shards
 
@@ -37,4 +43,4 @@ release: test bin tag
 
 all: test bin bench
 
-.PHONY: test run bench all bin clean fixtures
+.PHONY: test lint fmt run bench all bin clean fixtures

@@ -53,31 +53,27 @@ describe Sidekiq do
     end
 
     it "uses env vars" do
-      begin
-        ENV["REDIS_PROVIDER"] = "FOO_URL"
-        ENV["FOO_URL"] = "redis://localhost:6379/dev"
+      ENV["REDIS_PROVIDER"] = "FOO_URL"
+      ENV["FOO_URL"] = "redis://localhost:6379/dev"
 
-        expect_raises ArgumentError, /Invalid Redis/ do
-          Sidekiq::Pool.new(1)
-        end
-      ensure
-        ENV["REDIS_PROVIDER"] = nil
+      expect_raises ArgumentError, /Invalid Redis/ do
+        Sidekiq::Pool.new(1)
       end
+    ensure
+      ENV["REDIS_PROVIDER"] = nil
     end
 
     it "allows a redis provider" do
-      begin
-        ENV["REDIS_PROVIDER"] = "FOO_URL"
-        ENV["FOO_URL"] = "redis://:xyzzy@acmecorp.com:1234/14"
+      ENV["REDIS_PROVIDER"] = "FOO_URL"
+      ENV["FOO_URL"] = "redis://:xyzzy@acmecorp.com:1234/14"
 
-        r = Sidekiq::RedisConfig.new
-        r.hostname.should eq("acmecorp.com")
-        r.port.should eq(1234)
-        r.password.should eq("xyzzy")
-        r.db.should eq(14)
-      ensure
-        ENV["REDIS_PROVIDER"] = nil
-      end
+      r = Sidekiq::RedisConfig.new
+      r.hostname.should eq("acmecorp.com")
+      r.port.should eq(1234)
+      r.password.should eq("xyzzy")
+      r.db.should eq(14)
+    ensure
+      ENV["REDIS_PROVIDER"] = nil
     end
   end
 end

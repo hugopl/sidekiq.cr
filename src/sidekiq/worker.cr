@@ -45,7 +45,7 @@ module Sidekiq
 
     macro included
       extend Sidekiq::Worker::ClassMethods
-      Sidekiq::Job.register("{{@type}}", ->{ {{@type}}.new.as(Sidekiq::Worker) })
+      Sidekiq::Job.register("{{ @type }}", ->{ {{ @type }}.new.as(Sidekiq::Worker) })
 
       macro method_added(a_def)
         \{% if a_def.name.id == "perform".id %}
@@ -104,9 +104,9 @@ module Sidekiq
       # no block
       def async
         {% begin %}
-        job = ::{{@type.id}}::PerformProxy.new
+        job = ::{{ @type.id }}::PerformProxy.new
         job.klass = self.name
-        Sidekiq::Worker::OPTION_BLOCKS["{{@type.id}}"]?.try &.call(job)
+        Sidekiq::Worker::OPTION_BLOCKS["{{ @type.id }}"]?.try &.call(job)
         job
         {% end %}
       end
@@ -114,9 +114,9 @@ module Sidekiq
       # if passed a block, yields the job
       def async(&)
         {% begin %}
-        job = ::{{@type.id}}::PerformProxy.new
+        job = ::{{ @type.id }}::PerformProxy.new
         job.klass = self.name
-        Sidekiq::Worker::OPTION_BLOCKS["{{@type.id}}"]?.try &.call(job)
+        Sidekiq::Worker::OPTION_BLOCKS["{{ @type.id }}"]?.try &.call(job)
         yield job
         job
         {% end %}
@@ -125,10 +125,10 @@ module Sidekiq
       def sidekiq_options(&block : Sidekiq::Job -> Nil)
         captured = block
         {% begin %}
-        if Sidekiq::Worker::OPTION_BLOCKS["{{@type.id}}"]?
-          raise ArgumentError.new("Already defined sidekiq_options for {{@type.id}}")
+        if Sidekiq::Worker::OPTION_BLOCKS["{{ @type.id }}"]?
+          raise ArgumentError.new("Already defined sidekiq_options for {{ @type.id }}")
         end
-        Sidekiq::Worker::OPTION_BLOCKS["{{@type.id}}"] = captured
+        Sidekiq::Worker::OPTION_BLOCKS["{{ @type.id }}"] = captured
         {% end %}
       end
     end

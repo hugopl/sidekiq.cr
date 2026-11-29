@@ -102,7 +102,7 @@ module Sidekiq
     end
 
     def reset(stat = nil)
-      all = %w(failed processed)
+      all = %w[failed processed]
       stats = stat.nil? ? all : all & [stat]
 
       mset_args = Hash(String, Int32).new
@@ -509,7 +509,7 @@ module Sidekiq
     # This is a slow, inefficient operation.  Do not use under
     # normal conditions.  Sidekiq Pro contains a faster version.
     def find_job(jid)
-      self.find { |j| j.jid == jid }
+      find { |j| j.jid == jid }
     end
 
     def delete_by_value(name, value)

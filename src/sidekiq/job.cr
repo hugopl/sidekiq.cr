@@ -45,7 +45,7 @@ module Sidekiq
     property bid : String?
     property? dead = false
     property error_backtrace : Array(String)?
-    property backtrace : (Bool | Int32 | Nil)
+    property backtrace : (Bool | Int32)?
     property retry : (Bool | Int32) = false
 
     @[JSON::Field(ignore: true)]
@@ -81,9 +81,9 @@ module Sidekiq
       raise "No such worker: #{klass}" if prc.nil?
 
       worker = prc.call
-      worker.jid = self.jid
-      worker.bid = self.bid
-      worker._perform(self.args)
+      worker.jid = jid
+      worker.bid = bid
+      worker._perform(args)
       nil
     end
 

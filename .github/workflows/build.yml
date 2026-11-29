@@ -21,18 +21,10 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v6
 
-      - name: Crystal Ameba Linter
-        uses: crystal-ameba/github-action@v0.12.0
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
       - name: Setup Crystal
         uses: crystal-lang/install-crystal@v1
         with:
           crystal: latest
-
-      - name: Check Formatting
-        run: crystal tool format --check
 
       - name: Install dependencies
         run: shards install
@@ -40,7 +32,7 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 3.4.7
+          ruby-version: "4.0"
 
       - name: Install Redis Gem
         run: gem install redis
@@ -51,4 +43,3 @@ jobs:
       - name: Compile Examples
         run: |
           crystal build examples/sidekiq.cr
-          crystal build examples/web.cr

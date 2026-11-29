@@ -2,7 +2,7 @@ require "./util"
 
 module Sidekiq
   module Scheduled
-    SETS = %w(retry schedule)
+    SETS = %w[retry schedule]
 
     class Enq
       def enqueue_jobs(ctx, now = Time.local, sorted_sets = SETS)

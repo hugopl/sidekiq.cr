@@ -19,7 +19,7 @@
       <th><%= x.t("Arguments") %></th>
       <th></th>
     </thead>
-    <% jobs.each_with_index do |msg, index| %>
+    <% jobs.each do |msg| %>
       <tr>
         <td><%= x.h(msg.display_class) %></td>
         <td><%= x.display_args(msg.display_args) %></td>

@@ -39,22 +39,22 @@ root_path = ""
 
 macro ecr(xxx)
   {% if xxx.starts_with?('_') %}
-    render "#{{{__DIR__}}}/../web/views/#{{{xxx}}}.ecr"
+    render "#{{{ __DIR__ }}}/../web/views/#{{{ xxx }}}.ecr"
   {% else %}
-    render "#{{{__DIR__}}}/../web/views/#{{{xxx}}}.ecr", "#{{{__DIR__}}}/../web/views/layout.ecr"
+    render "#{{{ __DIR__ }}}/../web/views/#{{{ xxx }}}.ecr", "#{{{ __DIR__ }}}/../web/views/layout.ecr"
   {% end %}
 end
 
 get "/" do |x|
   days = x.params.query.fetch("days", 30).to_i
-  redis_info = x.redis_info.select { |k, v| REDIS_KEYS.includes? k }
+  redis_info = x.redis_info.select { |k, _| REDIS_KEYS.includes? k }
   stats_history = Sidekiq::Stats::History.new(days)
   processed_history = stats_history.processed
   failed_history = stats_history.failed
   ecr("dashboard")
 end
 
-REDIS_KEYS = %w(redis_version uptime_in_days connected_clients used_memory_human used_memory_peak_human)
+REDIS_KEYS = %w[redis_version uptime_in_days connected_clients used_memory_human used_memory_peak_human]
 
 get "/dashboard/stats" do |x|
   x.redirect "#{x.root_path}stats"
@@ -62,7 +62,7 @@ end
 
 get "/stats" do |x|
   sidekiq_stats = Sidekiq::Stats.new
-  redis_stats = x.redis_info.select { |k, v| REDIS_KEYS.includes? k }
+  redis_stats = x.redis_info.select { |k, _| REDIS_KEYS.includes? k }
 
   x.response.content_type = "application/json"
   {
@@ -88,7 +88,7 @@ get "/stats/queues" do |x|
   queue_stats.lengths.to_json
 end
 
-get "/busy" do |x|
+get "/busy" do |_|
   ecr("busy")
 end
 
@@ -107,7 +107,7 @@ post "/busy" do |x|
   x.redirect "/busy"
 end
 
-get "/queues" do |x|
+get "/queues" do |_|
   queues = Sidekiq::Queue.all
   ecr("queues")
 end
@@ -137,7 +137,7 @@ end
 get "/morgue" do |x|
   count = 25
   current_page, total_size, msg = x.zpage("dead", x.params.query["page"]?.try(&.to_i) || 1, count, {reverse: true})
-  dead = msg.map { |(msg, score)| Sidekiq::SortedEntry.new(nil, score.to_f, msg) }
+  dead = msg.map { |(value, score)| Sidekiq::SortedEntry.new(nil, score.to_f, value) }
   ecr("morgue")
 end
 
