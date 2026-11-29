@@ -59,7 +59,7 @@ module Sidekiq
       end
 
       result = middleware.invoke(job, @ctx) { true }
-      return nil unless result
+      return unless result
 
       # `execute` relies on `Job.@@jobtypes`, a class variable that Crystal
       # scopes per-subclass rather than sharing across the hierarchy (unlike

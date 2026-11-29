@@ -29,6 +29,6 @@ describe "Sidekiq::CLI" do
     logger.level = :debug
 
     cli = Sidekiq::CLI.new
-    cli.queues.should eq(%w(default))
+    cli.queues.should eq(%w[default])
   end
 end

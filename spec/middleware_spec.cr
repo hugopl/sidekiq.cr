@@ -106,7 +106,7 @@ describe Sidekiq::Middleware do
     server_middleware = ExtraParamsServerMiddleware.new
     server.server_middleware.add(server_middleware)
     processor = Sidekiq::Processor.new(server)
-    processor.process_one.should eq(true)
+    processor.process_one.should be_true
     server_middleware.extra_params.should eq({"hey" => JSON::Any.new("ho")})
   end
 end

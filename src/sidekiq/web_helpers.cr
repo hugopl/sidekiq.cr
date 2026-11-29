@@ -12,11 +12,11 @@ module Sidekiq
       @@strings = {} of String => Hash(String, String)
       {% for lang in LANGS %}
         begin
-          @@strings[{{lang}}] = text = Hash(String, String).new
+          @@strings[{{ lang }}] = text = Hash(String, String).new
         {% for path in LOCALE_PATHS %}
           io = {{ system("cat #{__DIR__}/#{path.id}/#{lang.id}.yml 2>/dev/null || true").stringify }}
           h = YAML.parse(io)
-          h = h[{{lang}}].as_h
+          h = h[{{ lang }}].as_h
           h.each do |k, v|
             text[k.as_s] = v.as_s
           end
@@ -98,7 +98,7 @@ module Sidekiq
     end
 
     def relative_time(time)
-      %{<time datetime="#{time.to_utc.to_s("%Y-%m-%dT%H:%M:%SZ")}">#{time}</time>}
+      %(<time datetime="#{time.to_utc.to_s("%Y-%m-%dT%H:%M:%SZ")}">#{time}</time>)
     end
 
     def job_params(job, score)

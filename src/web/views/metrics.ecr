@@ -63,7 +63,6 @@
         </thead>
         <tbody>
           <% metrics_data.each do |job_class, data| %>
-            <% total = data[:success] + data[:failure] %>
             <% avg_seconds = data[:success] > 0 ? (data[:total_ms] / data[:success]) / 1000.0 : 0.0 %>
             <% total_seconds = data[:total_ms] / 1000.0 %>
             <tr class="metrics-row" data-job-class="<%= job_class %>">

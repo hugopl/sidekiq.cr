@@ -53,7 +53,6 @@ describe Sidekiq::Middleware::Metrics do
       expect_raises(Exception, "Test failure") do
         middleware.call(job, ctx) do
           raise "Test failure"
-          true
         end
       end
 
@@ -77,7 +76,6 @@ describe Sidekiq::Middleware::Metrics do
       expect_raises(Exception, "Original error") do
         middleware.call(job, ctx) do
           raise "Original error"
-          true
         end
       end
     end

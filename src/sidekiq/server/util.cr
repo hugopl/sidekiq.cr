@@ -26,11 +26,9 @@ module Sidekiq
       arr = Sidekiq.options[:lifecycle_events][event]
       arr.reverse! if reverse
       arr.each do |block|
-        begin
-          block.call
-        rescue ex
-          handle_exception(ex, {event: event})
-        end
+        block.call
+      rescue ex
+        handle_exception(ex, {event: event})
       end
       arr.clear
     end

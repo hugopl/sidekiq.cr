@@ -55,8 +55,23 @@ Lint/UselessAssign:
   Description: Disallows useless variable assignments
   Excluded:
   - src/sidekiq/web.cr
+  # Variables set in these views are consumed by the partials they render.
+  - src/web/views/dead.ecr
+  - src/web/views/morgue.ecr
+  - src/web/views/queue.ecr
+  - src/web/views/retries.ecr
+  - src/web/views/retry.ecr
+  - src/web/views/scheduled.ecr
+  - src/web/views/scheduled_job_info.ecr
   Enabled: true
   Severity: Warning
+# The banner is ASCII art with significant leading whitespace and backslashes.
+Style/HeredocEscape:
+  Excluded:
+  - src/sidekiq/server/cli.cr
+Style/HeredocIndent:
+  Excluded:
+  - src/sidekiq/server/cli.cr
 Naming/AccessorMethodName:
   Excluded:
   - src/sidekiq/web_helpers.cr
